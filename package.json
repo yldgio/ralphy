@@ -23,8 +23,16 @@
     "agentic",
     "github"
   ],
-  "author": "",
+  "author": "Giovanni Ferrara",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yldgio/ralphy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yldgio/ralphy/issues"
+  },
+  "homepage": "https://github.com/yldgio/ralphy#readme",
   "engines": {
     "node": ">=18.0.0"
   },

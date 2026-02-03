@@ -75,4 +75,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `js-yaml` - YAML parsing
   - `simple-git` - Git operations
 
-[0.1.0]: https://github.com/anthropics/ralphy/releases/tag/v0.1.0
+[0.1.0]: https://github.com/yldgio/ralphy/releases/tag/v0.1.0

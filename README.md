@@ -16,7 +16,7 @@ Ralphy automates software development tasks by:
 
 ```bash
 # Clone the repository
-git clone https://github.com/anthropics/ralphy.git
+git clone https://github.com/yldgio/ralphy.git
 cd ralphy
 
 # Install dependencies

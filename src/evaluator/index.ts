@@ -1,5 +1,24 @@
 /**
- * Evaluator module exports
+ * Evaluator Module
+ *
+ * Evaluates task output against acceptance criteria to produce a score.
+ * Supports pattern matching, command execution, and criteria file parsing.
+ *
+ * @packageDocumentation
+ * @module evaluator
+ *
+ * @example
+ * ```typescript
+ * import { Evaluator, evaluate } from 'ralphy/evaluator';
+ *
+ * // Quick evaluation
+ * const result = await evaluate(output, acceptanceCriteria);
+ * console.log(`Score: ${result.score}/100`);
+ *
+ * // Full evaluator with options
+ * const evaluator = new Evaluator({ workDir: './project' });
+ * const result = await evaluator.evaluate(output, criteria);
+ * ```
  */
 
 // Main evaluator

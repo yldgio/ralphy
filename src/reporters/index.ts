@@ -1,5 +1,29 @@
 /**
- * Reporters module exports
+ * Reporters Module
+ *
+ * Provides output formatters for displaying run results.
+ * Supports console (colored CLI), markdown, and JSON formats.
+ *
+ * @packageDocumentation
+ * @module reporters
+ *
+ * @example
+ * ```typescript
+ * import { createReporter, ConsoleReporter, MarkdownReporter } from 'ralphy/reporters';
+ *
+ * // Create by format
+ * const reporter = createReporter('markdown');
+ *
+ * // Or instantiate directly
+ * const consoleReporter = new ConsoleReporter({ verbose: true });
+ *
+ * // Listen to events
+ * reporter.onEvent({ type: 'run:start', ... });
+ *
+ * // Generate final report
+ * const report = reporter.generateReport(results);
+ * await reporter.writeReport(results, 'report.md');
+ * ```
  */
 
 // Types

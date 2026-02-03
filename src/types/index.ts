@@ -1,5 +1,21 @@
 /**
- * Type exports for Ralphy
+ * Ralphy Type Definitions
+ *
+ * This module exports all the TypeScript types used throughout Ralphy.
+ *
+ * @packageDocumentation
+ * @module types
+ *
+ * @example
+ * ```typescript
+ * import type { RalphConfig, TaskDefinition, TaskResult } from 'ralphy/types';
+ *
+ * const config: RalphConfig = {
+ *   version: "1.0",
+ *   settings: { model: "gpt-4.1" },
+ *   tasks: [...]
+ * };
+ * ```
  */
 
 // Config types

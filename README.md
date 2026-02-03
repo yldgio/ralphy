@@ -16,7 +16,7 @@ Ralphy automates software development tasks by:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/ralphy.git
+git clone https://github.com/anthropics/ralphy.git
 cd ralphy
 
 # Install dependencies
@@ -368,6 +368,85 @@ pnpm test tests/runner.test.ts
 # Run with coverage
 pnpm test --coverage
 ```
+
+## Troubleshooting
+
+### Common Issues
+
+#### "Configuration file not found"
+
+```
+✗ tasks.yaml is invalid
+  - Configuration file not found: tasks.yaml
+```
+
+**Solution**: Ensure the config file path is correct and the file exists. Use an absolute path or run from the directory containing the config.
+
+#### "Invalid literal value, expected 1.0"
+
+```
+✗ tasks.yaml is invalid
+  - version: Invalid literal value, expected "1.0"
+```
+
+**Solution**: Your config file must include `version: "1.0"` at the top level.
+
+#### "Circular dependency detected"
+
+```
+Error: Circular dependency detected: task-a -> task-b -> task-a
+```
+
+**Solution**: Review your `dependsOn` fields and remove the circular reference. Tasks cannot depend on each other directly or indirectly.
+
+#### "Task X skipped: dependency_failed"
+
+**Solution**: A task this one depends on failed to meet its acceptance criteria. Fix the failing dependency first, or use `--task <id>` to run tasks individually.
+
+#### Pattern not matching as expected
+
+**Solution**: Patterns use JavaScript regex syntax. Common fixes:
+- Escape special characters: `\.` instead of `.`
+- Use `\\s` for whitespace in YAML (single `\` gets consumed)
+- Test patterns at [regex101.com](https://regex101.com) with JavaScript flavor
+
+#### Command times out
+
+**Solution**: The default timeout is 30 seconds. For long-running commands, increase the timeout:
+
+```yaml
+commands:
+  - command: "pnpm test"
+    timeout: 120000  # 2 minutes
+```
+
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GITHUB_TOKEN` | GitHub token for Copilot SDK authentication | Required |
+| `RALPHY_WORK_DIR` | Override working directory | Config `workDir` or `.` |
+| `RALPHY_MODEL` | Override model | Config `model` or `gpt-4.1` |
+
+### Debug Mode
+
+For verbose output including evaluation details:
+
+```bash
+ralphy run tasks.yaml --verbose
+```
+
+For even more detail, set the DEBUG environment variable:
+
+```bash
+DEBUG=ralphy:* ralphy run tasks.yaml
+```
+
+### Getting Help
+
+- Check the [examples](./examples/) directory for working configurations
+- Run `ralphy validate <config>` to check for configuration errors
+- Use `ralphy list <config>` to verify task dependencies
 
 ## License
 

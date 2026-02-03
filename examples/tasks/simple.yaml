@@ -1,0 +1,32 @@
+# Ralphy - Simple Task Example
+# This minimal example demonstrates a single task with basic acceptance criteria
+
+version: "1.0"
+
+settings:
+  model: "gpt-4.1"
+  workDir: "./output"
+  autoCommit: false
+
+  loopDefaults:
+    maxIterations: 3
+    acceptanceThreshold: 80
+
+tasks:
+  - id: "hello-world"
+    name: "Create Hello World"
+    description: "Create a simple TypeScript file with a greeting function"
+    prompt: |
+      Create a file called hello.ts that:
+      1. Exports a function named `greet` that takes a name parameter
+      2. Returns a greeting string like "Hello, {name}!"
+      3. Has proper TypeScript types
+      4. Includes a JSDoc comment describing the function
+    acceptance:
+      expectedPatterns:
+        - "export.*function.*greet"
+        - "Hello.*\\$\\{.*\\}"
+        - "@param"
+      forbiddenPatterns:
+        - "console\\.log"
+        - "any"

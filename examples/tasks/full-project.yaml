@@ -1,0 +1,226 @@
+# Ralphy - Full Project Example
+# This comprehensive example shows a complete project setup with multiple dependent tasks
+
+version: "1.0"
+
+settings:
+  model: "gpt-4.1"
+  workDir: "./my-project"
+  streaming: true
+  autoCommit: true
+  permissionProfile: "safe"
+
+  loopDefaults:
+    maxIterations: 5
+    acceptanceThreshold: 85
+    improvementThreshold: 5
+    earlyStopOnPerfect: true
+    includeFeedback: true
+
+tasks:
+  # Phase 1: Project Initialization
+  - id: "init-project"
+    name: "Initialize TypeScript Project"
+    description: "Set up the basic TypeScript project structure"
+    priority: 100
+    prompt: |
+      Initialize a new TypeScript project with the following:
+      
+      1. Create package.json with:
+         - name: "my-api"
+         - type: "module"
+         - scripts for dev, build, test, typecheck
+         
+      2. Create tsconfig.json with:
+         - strict mode enabled
+         - ES2022 target
+         - NodeNext module resolution
+         
+      3. Create src/index.ts with a placeholder main function
+      
+      4. Create .gitignore with node_modules, dist, .env
+      
+      Use pnpm as the package manager.
+    acceptance:
+      expectedPatterns:
+        - '"type":\\s*"module"'
+        - '"strict":\\s*true'
+        - 'function.*main'
+      forbiddenPatterns:
+        - '"type":\\s*"commonjs"'
+      commands:
+        - command: "pnpm install"
+          expectedExitCode: 0
+        - command: "pnpm exec tsc --noEmit"
+          expectedExitCode: 0
+          weight: 2
+    tags:
+      - "setup"
+      - "typescript"
+
+  # Phase 2: Add Testing Framework (depends on init)
+  - id: "add-testing"
+    name: "Add Test Framework"
+    description: "Set up vitest for unit testing"
+    priority: 90
+    dependsOn:
+      - "init-project"
+    prompt: |
+      Add vitest as the test framework:
+      
+      1. Install vitest as a dev dependency
+      2. Add a "test" script to package.json
+      3. Create vitest.config.ts with reasonable defaults
+      4. Create tests/example.test.ts with a simple passing test
+      
+      The test should verify that 1 + 1 equals 2.
+    acceptance:
+      expectedPatterns:
+        - '"test":'
+        - "vitest"
+        - "expect.*toBe"
+        - "describe|it|test"
+      commands:
+        - command: "pnpm test"
+          expectedExitCode: 0
+    tags:
+      - "testing"
+
+  # Phase 3: Add Express Server (depends on init)
+  - id: "add-express"
+    name: "Add Express Server"
+    description: "Set up Express.js with TypeScript"
+    priority: 90
+    dependsOn:
+      - "init-project"
+    prompt:
+      file: "prompts/express-setup.md"
+    acceptance:
+      expectedPatterns:
+        - "import.*express"
+        - "app\\.listen"
+        - "app\\.get.*\\/health"
+      forbiddenPatterns:
+        - "require\\("
+      commands:
+        - command: "pnpm typecheck"
+          expectedExitCode: 0
+        - command: "pnpm build"
+          expectedExitCode: 0
+    loop:
+      maxIterations: 4
+      acceptanceThreshold: 90
+    tags:
+      - "api"
+      - "express"
+
+  # Phase 4: Add API Routes (depends on express)
+  - id: "add-routes"
+    name: "Add API Routes"
+    description: "Create RESTful API routes for users"
+    priority: 80
+    dependsOn:
+      - "add-express"
+    prompt: |
+      Create a users API module:
+      
+      1. Create src/routes/users.ts with:
+         - GET /users - List all users
+         - GET /users/:id - Get user by ID
+         - POST /users - Create a user
+         - PUT /users/:id - Update a user
+         - DELETE /users/:id - Delete a user
+      
+      2. Create src/types/user.ts with a User interface:
+         - id: string
+         - name: string
+         - email: string
+         - createdAt: Date
+      
+      3. Wire up the routes in src/index.ts
+      
+      Use proper TypeScript types and handle errors appropriately.
+    acceptance:
+      expectedPatterns:
+        - "router\\.get"
+        - "router\\.post"
+        - "router\\.put"
+        - "router\\.delete"
+        - "interface User"
+        - "export.*router"
+      forbiddenPatterns:
+        - "any"
+      commands:
+        - command: "pnpm typecheck"
+          expectedExitCode: 0
+    tags:
+      - "api"
+      - "routes"
+
+  # Phase 5: Add API Tests (depends on routes and testing)
+  - id: "add-api-tests"
+    name: "Add API Tests"
+    description: "Create integration tests for the API"
+    priority: 70
+    dependsOn:
+      - "add-routes"
+      - "add-testing"
+    prompt: |
+      Create integration tests for the users API:
+      
+      1. Install supertest as a dev dependency
+      2. Create tests/api/users.test.ts with tests for:
+         - GET /users returns 200 and an array
+         - POST /users creates a user
+         - GET /users/:id returns the created user
+         - PUT /users/:id updates the user
+         - DELETE /users/:id removes the user
+      
+      Use proper setup/teardown and descriptive test names.
+    acceptance:
+      expectedPatterns:
+        - "supertest"
+        - "describe.*users"
+        - "expect.*status"
+        - "beforeAll|beforeEach|afterAll|afterEach"
+      commands:
+        - command: "pnpm test"
+          expectedExitCode: 0
+          weight: 2
+    loop:
+      maxIterations: 6
+      acceptanceThreshold: 95
+    tags:
+      - "testing"
+      - "api"
+
+  # Phase 6: Add Documentation (depends on routes)
+  - id: "add-docs"
+    name: "Add API Documentation"
+    description: "Create OpenAPI/Swagger documentation"
+    priority: 60
+    dependsOn:
+      - "add-routes"
+    prompt: |
+      Add API documentation:
+      
+      1. Create docs/api.yaml with OpenAPI 3.0 spec for:
+         - All user endpoints
+         - Request/response schemas
+         - Example values
+      
+      2. Add a brief README.md with:
+         - Project description
+         - How to run locally
+         - API endpoints summary
+    acceptance:
+      expectedPatterns:
+        - "openapi:\\s*3"
+        - "paths:"
+        - "/users:"
+        - "## API"
+      forbiddenPatterns:
+        - "TODO"
+        - "FIXME"
+    tags:
+      - "docs"

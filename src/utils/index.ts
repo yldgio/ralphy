@@ -16,3 +16,16 @@ export {
 } from "./prompts.js";
 
 export type { BuildPromptOptions } from "./prompts.js";
+
+// Git utilities
+export {
+  GitUtil,
+  createGitUtil,
+  canAutoCommit,
+} from "./git.js";
+
+export type {
+  GitOptions,
+  GitResult,
+  GitStatusSummary,
+} from "./git.js";

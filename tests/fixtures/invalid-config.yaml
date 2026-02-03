@@ -1,0 +1,6 @@
+version: "1.0"
+
+settings:
+  model: "gpt-4.1"
+
+# Missing required tasks array

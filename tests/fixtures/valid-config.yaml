@@ -1,0 +1,51 @@
+version: "1.0"
+
+settings:
+  model: "gpt-4.1"
+  workDir: "."
+  streaming: true
+  autoCommit: false
+  permissionProfile: "safe"
+  
+  loopDefaults:
+    maxIterations: 5
+    acceptanceThreshold: 85
+    improvementThreshold: 5
+    earlyStopOnPerfect: true
+    includeFeedback: true
+
+tasks:
+  - id: "hello-world"
+    name: "Create Hello World"
+    description: "Create a simple hello world function"
+    priority: 10
+    prompt: "Create a hello.ts file that exports a greet function"
+    acceptance:
+      expectedPatterns:
+        - "export.*function"
+        - "hello"
+      forbiddenPatterns:
+        - "console\\.log"
+      commands:
+        - command: "pnpm typecheck"
+          expectedExitCode: 0
+    tags:
+      - "example"
+      - "simple"
+
+  - id: "add-tests"
+    name: "Add Tests for Hello"
+    priority: 5
+    dependsOn:
+      - "hello-world"
+    prompt:
+      file: "prompts/add-tests.md"
+    acceptance:
+      expectedPatterns:
+        - "describe"
+        - "expect"
+      commands:
+        - command: "pnpm test"
+    loop:
+      maxIterations: 3
+      acceptanceThreshold: 90

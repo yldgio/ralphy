@@ -1,0 +1,10 @@
+version: "1.0"
+
+settings:
+  model: "gpt-4.1"
+
+tasks:
+  - id: "minimal"
+    name: "Minimal Task"
+    prompt: "Do something"
+    acceptance: {}

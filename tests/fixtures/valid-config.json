@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "settings": {
+    "model": "gpt-4.1"
+  },
+  "tasks": [
+    {
+      "id": "json-task",
+      "name": "JSON Test Task",
+      "prompt": "Test prompt",
+      "acceptance": {
+        "expectedPatterns": ["test"]
+      }
+    }
+  ]
+}
